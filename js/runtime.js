@@ -222,8 +222,11 @@
       const prev = [...parent.childNodes].filter(c => c.nodeType === 1 || c.nodeType === 3);
       next.forEach((n, i) => {
         const o = prev[i];
-        if (!o) parent.appendChild(n);
-        else if (!sameKind(o, n)) parent.replaceChild(n, o);
+        // A node the pre-rendered markup lacks (or has as a different kind) goes in fresh, with its listeners.
+        if (!o || !sameKind(o, n)) {
+          if (n.nodeType === 1) bindTree(n);
+          if (o) parent.replaceChild(n, o); else parent.appendChild(n);
+        }
         else if (n.nodeType === 3) { if (o.nodeValue !== n.nodeValue) o.nodeValue = n.nodeValue; o.__k = n.__k; }
         else { adopt(o, n); patchChildren(o, [...n.childNodes], true); }
       });
