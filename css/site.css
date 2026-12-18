@@ -1,0 +1,133 @@
+/* Hand-written additions on top of the design's styles (public/css/cargo.css and each page's inline design CSS). */
+
+/* ---- Header hover states, as on tradeling.com ----
+   (#app in the selectors so these win over the design's style-hover rules.) */
+
+/* Top bar: the current business (Ads) is underlined, as on the current site (2px, #e5e5e5). An inset shadow
+   draws it inside the 44px tab, so the bar's height does not change. */
+#app header nav > a[aria-current="page"] { box-shadow: inset 0 -2px 0 #e5e5e5; }
+/* Top bar links: a dark full-height tab on hover. */
+#app header nav > a { transition: background-color 150ms cubic-bezier(.2,.6,.2,1), color 150ms cubic-bezier(.2,.6,.2,1) !important; }
+#app header nav > a:hover,
+#app header nav > a:focus-visible { background: var(--secondary-900) !important; color: #fff !important; }
+/* Market and language selectors: full-height tabs instead of pills, dark while hovered or open. */
+/* Phones and tablets: the top bar's tabs run edge to edge (no side padding); it scrolls sideways. */
+@media (max-width: 1024px) { #app header > div { padding-left: 0 !important; padding-right: 0 !important; } }
+#app header button[aria-haspopup] { height: 44px !important; border-radius: 0 !important; padding: 0 16px !important; }
+#app header button[aria-haspopup]:hover,
+#app header button[aria-haspopup][aria-expanded="true"] { background: var(--secondary-900) !important; }
+
+/* Main bar (logo, Solutions, Why Tradeling, …): a dark rounded background on hover, same weight (no layout shift). */
+#app [style*="position:sticky"] nav > a,
+#app [style*="position:sticky"] nav > div > button { border-radius: 8px; transition: background-color 150ms cubic-bezier(.2,.6,.2,1); }
+#app [style*="position:sticky"] nav > a:hover,
+#app [style*="position:sticky"] nav > a:focus-visible,
+#app [style*="position:sticky"] nav > div > button:hover,
+#app [style*="position:sticky"] nav > div > button[aria-expanded="true"] { background: var(--secondary-900) !important; }
+#app [style*="position:sticky"] nav > a,
+#app [style*="position:sticky"] nav > div > button { height: 44px !important; font-weight: 400 !important; }
+
+/* Market and language menus: a light grey background on hover instead of bold text; the selected item has no hover. */
+#app header a[role="menuitemradio"] { transition: background-color 150ms cubic-bezier(.2,.6,.2,1); }
+#app header a[role="menuitemradio"]:not([aria-checked="true"]):hover,
+#app header a[role="menuitemradio"]:not([aria-checked="true"]):focus-visible { background: var(--gray-50) !important; font-weight: 400 !important; }
+
+/* Home "Solutions" with a pinned title (class set by site.js when it fits the screen): the title sticks under the
+   navigation bar and the three cards stack 28px apart just below it. */
+#solutions.sol-pinned > div > :first-child {
+  position: sticky;
+  top: var(--sol-nav);
+  z-index: 3;
+  background: #fff;
+  box-shadow: 0 0 0 24px #fff; /* white margin around it, without changing its measured height */
+}
+#solutions.sol-pinned article[data-stack]:nth-of-type(1) { top: var(--sol-pin) !important; }
+#solutions.sol-pinned article[data-stack]:nth-of-type(2) { top: calc(var(--sol-pin) + 28px) !important; }
+#solutions.sol-pinned article[data-stack]:nth-of-type(3) { top: calc(var(--sol-pin) + 56px) !important; }
+
+/* Phone menu opens over the page, just below the logo bar, as tall as its content (scrolling on its own if it is
+   taller than the screen), with a dark layer over the rest of the page. site.js sets --mob-top and locks the page. */
+#app [data-mob-panel] {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: var(--mob-top, 0px);
+  max-height: calc(100dvh - var(--mob-top, 0px)) !important;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  z-index: 49;
+  box-shadow: 0 24px 48px -16px rgba(0,0,0,.4);
+}
+#app [data-mob-scrim] {
+  position: fixed;
+  inset: var(--mob-top, 0px) 0 0 0;
+  z-index: 48;
+  background: rgba(0, 20, 30, .6);
+  cursor: pointer;
+}
+@media (min-width: 1025px) { #app [data-mob-scrim] { display: none; } }
+
+/* Phone menu (rebuilt from the desktop navigation by the build): items inside an open section get a slightly
+   lighter row on hover, no change of weight. */
+#app [data-mob-sub] { transition: background-color 150ms cubic-bezier(.2,.6,.2,1); }
+#app [data-mob-sub]:hover, #app [data-mob-sub]:focus-visible { box-shadow: 0 0 0 100vmax rgba(255,255,255,.04) inset; }
+
+/* Home hero on phones and tablets: the copy sits in the vertical centre of the video, not at its bottom. */
+@media (max-width: 1024px) {
+  #top:has(video) > div[style*="align-items:flex-end"] { align-items: center !important; }
+}
+
+/* Home hero: sound on/off button in the video's bottom corner. */
+#app [data-hero-sound] {
+  position: absolute;
+  bottom: 24px;
+  inset-inline-end: var(--gutter);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(255,255,255,.32);
+  border-radius: 999px;
+  background: rgba(0,28,40,.55);
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: background-color 150ms cubic-bezier(.2,.6,.2,1), border-color 150ms cubic-bezier(.2,.6,.2,1);
+}
+#app [data-hero-sound]:hover,
+#app [data-hero-sound]:focus-visible { background: var(--secondary-900); border-color: rgba(255,255,255,.6); }
+html[lang="ar"] #app [data-hero-sound] { text-align: center !important; }
+
+/* The submit button while a message is being sent. */
+#contact button[aria-busy="true"] { opacity: .7; cursor: progress; }
+
+/* ---- Arabic (right-to-left) ---- */
+html[lang="ar"] body,
+html[lang="ar"] button,
+html[lang="ar"] input,
+html[lang="ar"] select,
+html[lang="ar"] textarea {
+  font-family: 'IBM Plex Sans Arabic', 'InterDisplay', 'Inter Display', 'Inter', system-ui, sans-serif;
+}
+/* Letter spacing breaks the joins between Arabic letters, and Arabic has no capitals. */
+html[lang="ar"] * { letter-spacing: 0 !important; }
+html[lang="ar"] [style*="text-transform:uppercase"] { text-transform: none !important; }
+/* Arabic needs a little more line height than Latin at the same size. */
+html[lang="ar"] h1, html[lang="ar"] h2 { line-height: 1.3 !important; }
+html[lang="ar"] button { text-align: start !important; }
+
+/* Directional icons point the other way. */
+[dir="rtl"] .ti-arrow-right,
+[dir="rtl"] .ti-arrow-left,
+[dir="rtl"] .ti-arrow-up-right,
+[dir="rtl"] .ti-arrow-narrow-right,
+[dir="rtl"] .ti-chevron-right,
+[dir="rtl"] .ti-chevron-left { display: inline-block; transform: scaleX(-1); }
+[dir="rtl"] [data-card]:hover [data-arrow] { transform: translateX(-4px) !important; }
+
+/* Keep phone numbers, emails and codes left-to-right inside Arabic text. */
+[dir="rtl"] a[href^="tel:"], [dir="rtl"] a[href^="mailto:"] { direction: ltr; unicode-bidi: isolate; }

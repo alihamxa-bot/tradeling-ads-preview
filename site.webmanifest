@@ -1,0 +1,11 @@
+{
+  "name": "Tradeling Ads",
+  "short_name": "Tradeling Ads",
+  "icons": [
+    { "src": "/tradeling-ads-preview/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/tradeling-ads-preview/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "theme_color": "#00394D",
+  "background_color": "#ffffff",
+  "display": "browser"
+}

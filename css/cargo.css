@@ -1,0 +1,301 @@
+/* tokens/colors.css (Cargo design system) */
+:root {
+  /* ══ TRADELING — COLOR ═══════════════════════════════════════════
+     Ramps sourced from the Tradeling OKLCH palette. Adopted verbatim except
+     where noted: primary 50-300 were hue-corrected (the originals pinned
+     red at #FA and drifted salmon) and neutral 50 was de-blued. */
+
+  /* ── Primary ──────────────────────────────────────────────────────
+     400-950 verbatim. 50-300 re-derived at the 500's hue.
+     Logo source #DD6225 retained for the mark only. */
+  --brand-logo: #dd6225;
+
+  --brand-50:  #fff3ed;
+  --brand-100: #ffe3d4;
+  --brand-200: #fdc9ae;
+  --brand-300: #faa57c;
+  --brand-400: #fc7347;
+  --brand-500: #f95000;
+  --brand-600: #d24200;
+  --brand-700: #ac3501;
+  --brand-800: #882801;
+  --brand-900: #651b00;
+  --brand-950: #441000;
+
+  /* ── Secondary — cyan. Verbatim. ───────────────────────────────────
+     Near the complement of the primary; the safest accent beside it.
+     500 on white is ~2.4:1 — surfaces and graphics only, never text. */
+  --secondary-50:  #edf6fa;
+  --secondary-100: #dcf0fa;
+  --secondary-200: #c5ebfc;
+  --secondary-300: #91dbfa;
+  --secondary-400: #50d2fa;
+  --secondary-500: #06b5eb;
+  --secondary-600: #0192bd;
+  --secondary-700: #026c8c;
+  --secondary-800: #00394d;
+  --secondary-900: #002a3a;
+  --secondary-950: #001c28;
+
+  /* ── Neutral / gray — supplied ramp, one tweak ────────────────────
+     Cool/slate-leaning. Deliberate high-tension pairing with the hot
+     primary: the orange reads hotter, the neutrals sit back.
+     TWEAK: 50 was #F8FAFC, roughly twice as blue as the mid steps, so a
+     page in it read faintly blue while cards on top read neutral.
+     CONTRAST FLOOR: --gray-500 is 3.11:1 on white and is NOT a text
+     color. Text steps are 600 (4.62:1), 700 (7.94:1), 800 (12.1:1). */
+  --gray-50:  #f8f9fa;
+  --gray-100: #e6e8ea;
+  --gray-200: #d3d4d6;
+  --gray-300: #bec0c2;
+  --gray-400: #a9abac;
+  --gray-500: #919394;
+  --gray-600: #727475;
+  --gray-700: #505153;
+  --gray-800: #323335;
+  --gray-900: #1b1c1d;
+  --gray-950: #08090a;
+
+  --white: #ffffff;
+  --black: #0a0908;
+
+  /* ── Success — verbatim. ─────────────────────────────────────────── */
+  --success-50:  #eefaed;
+  --success-100: #dcfbda;
+  --success-200: #c3fac3;
+  --success-300: #94f794;
+  --success-400: #51e051;
+  --success-500: #37b237;
+  --success-600: #118f11;
+  --success-700: #217220;
+  --success-800: #144d14;
+  --success-900: #0d3b0d;
+  --success-950: #062906;
+
+  /* ── Warning — verbatim. ──────────────────────────────────────────
+     Amber, clearly separable from the primary red-orange. */
+  --warning-50:  #faf5ed;
+  --warning-100: #faebd7;
+  --warning-200: #fae3c3;
+  --warning-300: #fad196;
+  --warning-400: #f7b959;
+  --warning-500: #eba322;
+  --warning-600: #cc8e1c;
+  --warning-700: #a67315;
+  --warning-800: #80580f;
+  --warning-900: #5c3f09;
+  --warning-950: #3d2904;
+
+  /* ── Danger — verbatim (supplied OKLCH scale). ────────────────────
+     A crimson retune was tried and rejected: it read pink. Danger sits
+     close in hue to --brand-500, so never place a destructive button
+     next to a primary CTA — use the outline/ghost destructive variant
+     in that adjacency, and rely on label copy, not color, to separate. */
+  --danger-50:  #faefed;
+  --danger-100: #fae0dc;
+  --danger-200: #fdcdc5;
+  --danger-300: #fca497;
+  --danger-400: #fa6b5a;
+  --danger-500: #eb1a07;
+  --danger-600: #c21809;
+  --danger-700: #9b1106;
+  --danger-800: #760a03;
+  --danger-900: #520501;
+  --danger-950: #310200;
+
+  /* ── Info — aliased to the secondary cyan ─────────────────────────
+     Deliberately not a separate blue ramp; two near-identical blues in
+     one system is a maintenance trap. */
+  --info-50:  var(--secondary-50);
+  --info-100: var(--secondary-100);
+  --info-200: var(--secondary-200);
+  --info-300: var(--secondary-300);
+  --info-400: var(--secondary-400);
+  --info-500: var(--secondary-500);
+  --info-600: var(--secondary-600);
+  --info-700: var(--secondary-700);
+  --info-800: var(--secondary-800);
+  --info-900: var(--secondary-900);
+  --info-950: var(--secondary-950);
+
+  /* ══ SEMANTIC ALIASES — reference these in product code ══════════ */
+  /* Ratios below are measured against WHITE. The system also permits
+     --bg-subtle (--gray-50 #F8F9FA) as a page background, where every
+     ratio drops ~3.5%. That matters at exactly one step: see --text-muted. */
+  /* Three text weights, one ramp step skipped between each so they are
+     visibly distinct: 900 / 700 / 600. 500 cannot join the ladder — it is
+     3.11:1 and fails AA for text (see --text-placeholder). */
+  --text-primary:     var(--gray-900);  /* 17.20:1 white · 16.62:1 on gray-50 */
+  --text-secondary:   var(--gray-700);  /*  7.95:1 white ·  7.35:1 on gray-50 */
+  /* AA floor, WHITE ONLY. On --gray-50 / --bg-subtle this measures
+     4.46:1 and FAILS. Use --text-secondary (--gray-700) on tinted backgrounds. */
+  --text-tertiary:    var(--gray-600);  /*  4.62:1 white ·  4.46:1 FAILS on gray-50 */
+  /* Sub-AA by design. Permitted only where WCAG 1.4.3 exempts inactive
+     controls: placeholders and disabled state. Never live copy. */
+  --text-placeholder: var(--gray-500);  /*  3.11:1 */
+  --text-disabled:    var(--gray-400);
+  --text-contrast:    var(--white);      /* on --bg-inverse and filled brand fills */
+  /* Brand text is the 500 fill. On white it measures 3.4:1 — AA-large only,
+     so use it at >=19px/600 (headline accents, large numerals, the overline).
+     For brand-colored body copy or links use --brand-700 (6.36:1). */
+  --text-brand:       var(--brand-500);   /* 3.4:1 on white — large text only */
+  --text-on-brand:    var(--text-contrast);
+  --text-link:        var(--brand-700);
+  --text-link-hover:  var(--brand-800);
+
+  /* Backgrounds. Naming follows the utility convention: --bg-* for fills,
+     --text-* for foregrounds, --border-* for strokes. */
+  --bg-page:          var(--white);
+  --bg-subtle:        var(--gray-50);
+  --bg-muted:         var(--gray-100);
+  --bg-card:          var(--white);
+  --bg-inverse:       var(--gray-950);
+
+  /* Filled-button default is 500 (brand decision). White on --brand-500
+     measures 3.4:1: it clears WCAG AA-large (3:1) and the 1.4.11
+     non-text-contrast rule for the button itself, but NOT AA 4.5:1 for
+     normal-size label text. Button label sizes are fixed by height:
+     48px button -> 16px/600, 40px button -> 14px/600. 600 and 700 are
+     interaction states only, never a resting fill. */
+  --bg-primary:        var(--brand-500);
+  --bg-primary-hover:  var(--brand-600);
+  --bg-primary-press:  var(--brand-700);
+  --bg-primary-accent: var(--brand-500);
+  --bg-primary-subtle: var(--brand-50);
+
+  /* Secondary fill is 700 (#026C8C): white on it measures 6.0:1, so it takes
+     normal-size label text — unlike --bg-primary. 500 stays a graphic accent. */
+  --bg-secondary:        var(--secondary-700);
+  --bg-secondary-accent: var(--secondary-500);
+  --bg-secondary-subtle: var(--secondary-50);
+
+  --border-subtle:    var(--gray-100);
+  --border-default:   var(--gray-200);
+  --border-strong:    var(--gray-300);
+  --border-primary:   var(--brand-500);
+
+  --focus-ring:       var(--brand-400);
+
+  /* Status sets — same shape as the brand set: a solid fill, a subtle tint
+     surface, a border and a foreground. Every --text-* clears 4.5:1 on its
+     matching --bg-*-subtle. */
+  --bg-success:        var(--success-600); --bg-success-subtle: var(--success-50);
+  --border-success:    var(--success-200); --text-success:      var(--success-700);
+
+  --bg-warning:        var(--warning-600); --bg-warning-subtle: var(--warning-50);
+  --border-warning:    var(--warning-200); --text-warning:      var(--warning-800);
+
+  --bg-danger:         var(--danger-600);  --bg-danger-subtle:  var(--danger-50);
+  --border-danger:     var(--danger-200);  --text-danger:       var(--danger-700);
+
+  --bg-info:           var(--info-600);    --bg-info-subtle:    var(--info-50);
+  --border-info:       var(--info-200);    --text-info:         var(--info-700);
+}
+
+/* tokens/typography.css (Cargo design system) */
+:root {
+  --font-sans: "Inter Tight", "Inter Tight Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* System monospace stack only — no bundled mono webfont. */
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --weight-light: 300;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+
+  /* Line heights are absolute px on the 4px grid — no unitless ratios, so a
+     step's box height is the same everywhere it is used.
+     Tracking: none. Inter Tight ships tight by design; the only letterspaced
+     step in the system is the uppercase overline. */
+
+  /* Display — hero and section openers. 60 is the top of the scale (h1);
+     72 was removed as unused. Steps run 60 -> 48 -> 40. */
+  --text-display-xl:  60px; --lh-display-xl:  68px;
+  --text-display-lg:  48px; --lh-display-lg:  56px;
+  --text-display-md:  40px; --lh-display-md:  48px;
+
+  /* Headings */
+  --text-heading-lg: 32px; --lh-heading-lg: 40px;
+  --text-heading-md: 24px; --lh-heading-md: 32px;
+  /* No 20px step: it sat too close to 18px body-lg, which covers titles
+     at that size. Smallest heading is 24. */
+
+  /* Body — lg 18 (intro/lede), md 16 (default), sm 14 (dense UI, table cells,
+     captions in cards). 14 is a first-class body size, not a support size. */
+  --text-body-lg: 18px; --lh-body-lg: 28px;
+  --text-body-md: 16px; --lh-body-md: 24px;
+  --text-body-sm: 14px; --lh-body-sm: 20px;
+
+  /* Support */
+  --text-caption:  13px; --lh-caption:  20px;
+  --text-overline: 12px; --lh-overline: 16px; --ls-overline: 0.09em;
+
+  /* Retained at 0 so existing var() references stay valid. */
+  --ls-display-xl: 0; /* @kind other */
+  --ls-display-lg: 0; /* @kind other */
+  --ls-display-md: 0; /* @kind other */
+  --ls-heading-lg: 0; /* @kind other */
+  --ls-heading-md: 0; /* @kind other */
+  --ls-body-lg: 0; /* @kind other */
+  --ls-body-md: 0; /* @kind other */
+  --ls-body-sm: 0; /* @kind other */
+  --ls-caption: 0; /* @kind other */
+}
+
+/* tokens/spacing.css (Cargo design system) */
+:root {
+  /* 4px base unit; 8px is the default rhythm. Odd multiples (4, 12, 20)
+     are for component interiors only — layout gaps stay on 8. */
+  --space-base: 4px;
+
+  --space-0:  0px;
+  --space-05: 2px;   /* hairline nudges only */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-7:  28px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-14: 56px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+  --space-40: 160px;
+  --space-48: 192px;
+
+  /* Landing-page vertical rhythm */
+  --section-y-sm: var(--space-16);
+  --section-y-md: var(--space-24);
+  --section-y-lg: var(--space-32);
+  --section-y-xl: var(--space-40);
+
+  /* Container */
+  --container-sm: 720px;
+  --container-md: 960px;
+  --container-lg: 1200px;
+  --container-xl: 1360px;
+  --gutter-mobile: var(--space-5);
+  --gutter-desktop: var(--space-8);
+
+  /* Radii — derived from the same 4px unit */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+  --radius-pill: 999px;
+}
+
+/* styles.css (Cargo design system) */
+
+
+
+
